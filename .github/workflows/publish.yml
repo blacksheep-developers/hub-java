@@ -1,0 +1,38 @@
+name: Publish
+
+# Started by hand, from main only: a published version can never be replaced. Maven
+# Central has no trusted publishing, so its token and our signing key are repository secrets.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HUB_TEST_URL: http://127.0.0.1:8765/api/developer/v1
+      HUB_API_KEY: bsk_test_full
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+      - name: Test against the stand-in Hub
+        run: |
+          python3 mock/server.py 8765 &
+          timeout 20 sh -c 'until nc -z 127.0.0.1 8765; do sleep 0.2; done'
+          mvn -q -B test-compile exec:java
+      - run: mvn -B -P release deploy
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
