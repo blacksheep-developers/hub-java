@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Objects;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
+import samples.Examples;
 import samples.Samples;
 
 public final class HubTest {
@@ -49,6 +50,7 @@ public final class HubTest {
         Every.call(client("bsk_test_empty"));
 
         Samples.connect();
+        Examples.run(hub);
         Samples.read(hub);
         Samples.write(hub);
         Samples.errors(hub);
