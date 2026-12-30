@@ -3,6 +3,7 @@ package com.theblacksheephub.api;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.List;
 
 /**
  * A record the API returns.
@@ -33,6 +34,15 @@ public record Deal(
         String source,
         Long probability,
         String priority,
+        LocalDate earnestMoneyDueDate,
+        LocalDate optionEndDate,
+        LocalDate inspectionDate,
+        LocalDate titleCommitmentDueDate,
+        LocalDate titleObjectionDueDate,
+        LocalDate financingDueDate,
+        LocalDate assignmentDueDate,
+        LocalDate buyerEarnestMoneyDueDate,
+        List<String> datesDone,
         boolean archived,
         OffsetDateTime createdAt,
         OffsetDateTime updatedAt) {}

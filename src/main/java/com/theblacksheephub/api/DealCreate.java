@@ -2,6 +2,7 @@
 package com.theblacksheephub.api;
 
 import java.time.LocalDate;
+import java.util.List;
 
 /** Values to send. */
 public final class DealCreate extends Body {
@@ -91,6 +92,60 @@ public final class DealCreate extends Body {
     /** One of: low, medium, high, urgent. */
     public DealCreate priority(String priority) {
         put("priority", priority);
+        return this;
+    }
+
+    /** Earnest money and option fee */
+    public DealCreate earnestMoneyDueDate(LocalDate earnestMoneyDueDate) {
+        put("earnest_money_due_date", earnestMoneyDueDate == null ? null : earnestMoneyDueDate.toString());
+        return this;
+    }
+
+    /** End of the option period */
+    public DealCreate optionEndDate(LocalDate optionEndDate) {
+        put("option_end_date", optionEndDate == null ? null : optionEndDate.toString());
+        return this;
+    }
+
+    /** Inspection or walkthrough */
+    public DealCreate inspectionDate(LocalDate inspectionDate) {
+        put("inspection_date", inspectionDate == null ? null : inspectionDate.toString());
+        return this;
+    }
+
+    /** Title commitment */
+    public DealCreate titleCommitmentDueDate(LocalDate titleCommitmentDueDate) {
+        put("title_commitment_due_date", titleCommitmentDueDate == null ? null : titleCommitmentDueDate.toString());
+        return this;
+    }
+
+    /** Title objections */
+    public DealCreate titleObjectionDueDate(LocalDate titleObjectionDueDate) {
+        put("title_objection_due_date", titleObjectionDueDate == null ? null : titleObjectionDueDate.toString());
+        return this;
+    }
+
+    /** Financing approval */
+    public DealCreate financingDueDate(LocalDate financingDueDate) {
+        put("financing_due_date", financingDueDate == null ? null : financingDueDate.toString());
+        return this;
+    }
+
+    /** Assignment signed by */
+    public DealCreate assignmentDueDate(LocalDate assignmentDueDate) {
+        put("assignment_due_date", assignmentDueDate == null ? null : assignmentDueDate.toString());
+        return this;
+    }
+
+    /** Your buyer's earnest money */
+    public DealCreate buyerEarnestMoneyDueDate(LocalDate buyerEarnestMoneyDueDate) {
+        put("buyer_earnest_money_due_date", buyerEarnestMoneyDueDate == null ? null : buyerEarnestMoneyDueDate.toString());
+        return this;
+    }
+
+    /** The dates already met. Replaces the list */
+    public DealCreate datesDone(List<String> datesDone) {
+        put("dates_done", datesDone);
         return this;
     }
 
