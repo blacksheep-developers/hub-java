@@ -59,6 +59,8 @@ final class Every {
         hub.lists.listContacts(7, new ListsListContactsQuery().limit(7L).cursor("0"));
         hub.lists.listContactsAll(7, new ListsListContactsQuery().limit(7L)).forEach(row -> {});
         hub.lists.buy(7, new BuyLeads().maxLeads(7L));
+        hub.homes.analyzeDeal(new DealQuestion().address("Zoë & Co").priceCents(7L).repairsCents(7L).arvCents(7L).asIsCents(7L).rentCents(7L).condition("A").beds(7L).baths(1.5).sqft(7L).yearBuilt(7L));
+        hub.homes.getPropertyRecord(new RecordQuestion().address("Zoë & Co").zip("Zoë & Co"));
         hub.account.me();
         hub.account.profile();
         hub.transactions.list(new TransactionsListQuery().status("open").limit(7L).cursor("0"));

@@ -207,6 +207,19 @@ public final class Examples {
             System.out.println(order.bought() + " " + order.costCents());
         }
         {
+            var analysis = hub.homes.analyzeDeal(new DealQuestion()
+                .address("100 Sample St, Austin, TX 78701")
+                .priceCents(17000000L)
+                .arvCents(41000000L));
+            System.out.println(analysis.bestPlan() + " " + analysis.condition());
+        }
+        {
+            var record = hub.homes.getPropertyRecord(new RecordQuestion()
+                .address("100 Sample St, Austin, TX 78701")
+                .zip("78701"));
+            System.out.println(record.ownerName() + " " + record.yearBuilt());
+        }
+        {
             var me = hub.account.me();
             System.out.println(me.app() + " " + me.mode());
         }

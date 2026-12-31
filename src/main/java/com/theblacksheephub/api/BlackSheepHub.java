@@ -19,6 +19,7 @@ public final class BlackSheepHub {
     public final AppointmentsApi appointments;
     public final CampaignsApi campaigns;
     public final ListsApi lists;
+    public final HomesApi homes;
     public final TransactionsApi transactions;
     public final EventsApi events;
     public final ClassesApi classes;
@@ -41,6 +42,7 @@ public final class BlackSheepHub {
         appointments = new AppointmentsApi(http);
         campaigns = new CampaignsApi(http);
         lists = new ListsApi(http);
+        homes = new HomesApi(http);
         transactions = new TransactionsApi(http);
         events = new EventsApi(http);
         classes = new ClassesApi(http);
