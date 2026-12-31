@@ -9,6 +9,7 @@ import java.time.OffsetDateTime;
  *
  * @param status One of: pending, in_progress, completed.
  * @param priority One of: low, medium, high, urgent.
+ * @param assignedTo Who it is for
  */
 public record Task(
         long id,
@@ -19,6 +20,7 @@ public record Task(
         LocalDate dueDate,
         String dueTime,
         Long contactId,
+        Long assignedTo,
         OffsetDateTime completedAt,
         OffsetDateTime createdAt,
         OffsetDateTime updatedAt) {}

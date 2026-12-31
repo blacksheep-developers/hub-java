@@ -11,6 +11,7 @@ public final class BlackSheepHub {
     public final AccountApi account;
     public final ContactsApi contacts;
     public final GroupsApi groups;
+    public final MessagesApi messages;
     public final NotesApi notes;
     public final TasksApi tasks;
     public final RemindersApi reminders;
@@ -20,6 +21,7 @@ public final class BlackSheepHub {
     public final CampaignsApi campaigns;
     public final ListsApi lists;
     public final HomesApi homes;
+    public final ReportsApi reports;
     public final TransactionsApi transactions;
     public final EventsApi events;
     public final ClassesApi classes;
@@ -34,6 +36,7 @@ public final class BlackSheepHub {
         account = new AccountApi(http);
         contacts = new ContactsApi(http);
         groups = new GroupsApi(http);
+        messages = new MessagesApi(http);
         notes = new NotesApi(http);
         tasks = new TasksApi(http);
         reminders = new RemindersApi(http);
@@ -43,6 +46,7 @@ public final class BlackSheepHub {
         campaigns = new CampaignsApi(http);
         lists = new ListsApi(http);
         homes = new HomesApi(http);
+        reports = new ReportsApi(http);
         transactions = new TransactionsApi(http);
         events = new EventsApi(http);
         classes = new ClassesApi(http);

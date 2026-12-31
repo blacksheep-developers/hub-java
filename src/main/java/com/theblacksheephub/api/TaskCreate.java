@@ -27,6 +27,12 @@ public final class TaskCreate extends Body {
         return this;
     }
 
+    /** Someone on the agent's team, from `listTaskPeople` */
+    public TaskCreate assignedTo(Long assignedTo) {
+        put("assigned_to", assignedTo);
+        return this;
+    }
+
     public TaskCreate title(String title) {
         put("title", title);
         return this;

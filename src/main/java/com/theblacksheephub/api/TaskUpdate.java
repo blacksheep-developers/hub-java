@@ -27,6 +27,12 @@ public final class TaskUpdate extends Body {
         return this;
     }
 
+    /** Someone on the agent's team, from `listTaskPeople` */
+    public TaskUpdate assignedTo(Long assignedTo) {
+        put("assigned_to", assignedTo);
+        return this;
+    }
+
     public TaskUpdate title(String title) {
         put("title", title);
         return this;

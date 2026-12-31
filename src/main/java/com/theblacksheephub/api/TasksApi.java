@@ -41,6 +41,11 @@ public final class TasksApi {
         return http.send("POST", "/tasks", null, body, idempotencyKey, Task.class);
     }
 
+    /** List who a task can be given to. Needs `tasks:read`. */
+    public TaskPeople people() {
+        return http.send("GET", "/tasks/people", null, null, null, TaskPeople.class);
+    }
+
     /** Get a task. Needs `tasks:read`. */
     public Task get(long taskId) {
         return http.send("GET", "/tasks/" + taskId, null, null, null, Task.class);

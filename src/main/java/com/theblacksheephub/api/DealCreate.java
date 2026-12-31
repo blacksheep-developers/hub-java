@@ -79,6 +79,24 @@ public final class DealCreate extends Body {
         return this;
     }
 
+    /** Double closing: what the agent pays the seller */
+    public DealCreate buyPriceCents(Long buyPriceCents) {
+        put("buy_price_cents", buyPriceCents);
+        return this;
+    }
+
+    /** Double closing: what the end buyer pays the agent */
+    public DealCreate resalePriceCents(Long resalePriceCents) {
+        put("resale_price_cents", resalePriceCents);
+        return this;
+    }
+
+    /** Double closing: what both closings cost the agent */
+    public DealCreate closingCostsCents(Long closingCostsCents) {
+        put("closing_costs_cents", closingCostsCents);
+        return this;
+    }
+
     public DealCreate source(String source) {
         put("source", source);
         return this;
@@ -140,6 +158,18 @@ public final class DealCreate extends Body {
     /** Your buyer's earnest money */
     public DealCreate buyerEarnestMoneyDueDate(LocalDate buyerEarnestMoneyDueDate) {
         put("buyer_earnest_money_due_date", buyerEarnestMoneyDueDate == null ? null : buyerEarnestMoneyDueDate.toString());
+        return this;
+    }
+
+    /** Double closing: the agent buys from the seller */
+    public DealCreate aToBClosingDate(LocalDate aToBClosingDate) {
+        put("a_to_b_closing_date", aToBClosingDate == null ? null : aToBClosingDate.toString());
+        return this;
+    }
+
+    /** Double closing: the agent resells to the end buyer */
+    public DealCreate bToCClosingDate(LocalDate bToCClosingDate) {
+        put("b_to_c_closing_date", bToCClosingDate == null ? null : bToCClosingDate.toString());
         return this;
     }
 

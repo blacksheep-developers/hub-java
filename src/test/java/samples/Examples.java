@@ -35,6 +35,10 @@ public final class Examples {
             hub.contacts.delete(4021);
         }
         {
+            var contact = hub.contacts.merge(4021, new ContactMerge().duplicateId(4022L));
+            System.out.println(contact.id() + " " + contact.firstName());
+        }
+        {
             for (var group : hub.groups.list().data()) {
                 System.out.println(group.id() + " " + group.name());
             }
@@ -70,6 +74,18 @@ public final class Examples {
         }
         {
             // all reads every page. list reads one.
+            for (var message : hub.messages.all(4021)) {
+                System.out.println(message.id() + " " + message.text());
+            }
+        }
+        {
+            var message = hub.messages.send(4021, new MessageCreate()
+                .channel("text")
+                .text("Is Thursday at 2 still good?"), "order-1042");
+            System.out.println(message.id() + " " + message.text());
+        }
+        {
+            // all reads every page. list reads one.
             for (var task : hub.tasks.all()) {
                 System.out.println(task.id() + " " + task.title());
             }
@@ -80,6 +96,11 @@ public final class Examples {
                 .description("Ask about the roof")
                 .dueDate(LocalDate.parse("2027-03-04")));
             System.out.println(task.id() + " " + task.title());
+        }
+        {
+            for (var person : hub.tasks.people().data()) {
+                System.out.println(person.id() + " " + person.name());
+            }
         }
         {
             var task = hub.tasks.get(7);
@@ -242,6 +263,25 @@ public final class Examples {
             for (var ceClass : hub.classes.list().data()) {
                 System.out.println(ceClass.id() + " " + ceClass.name());
             }
+        }
+        {
+            var report = hub.reports.kpis();
+            System.out.println(report.fromMonth() + " " + report.toMonth());
+        }
+        {
+            for (var row : hub.reports.marketing().data()) {
+                System.out.println(row.name() + " " + row.profitCents());
+            }
+        }
+        {
+            // mailCampaignsAll reads every page. mailCampaigns reads one.
+            for (var mailCampaign : hub.reports.mailCampaignsAll()) {
+                System.out.println(mailCampaign.name() + " " + mailCampaign.responses());
+            }
+        }
+        {
+            var mailCampaign = hub.reports.mailCampaign(7);
+            System.out.println(mailCampaign.name() + " " + mailCampaign.responses());
         }
         {
             for (var webhook : hub.webhooks.list().data()) {

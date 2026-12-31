@@ -1,6 +1,8 @@
 // Made by sdks/generate.py from the API description. Change that, not this.
 package com.theblacksheephub.api;
 
+import java.util.List;
+
 /** Values to send. */
 public final class ContactCreate extends Body {
     public ContactCreate lastName(String lastName) {
@@ -64,6 +66,18 @@ public final class ContactCreate extends Body {
         return this;
     }
 
+    /** How your marketing reached them, like Direct mail */
+    public ContactCreate marketingChannel(String marketingChannel) {
+        put("marketing_channel", marketingChannel);
+        return this;
+    }
+
+    /** Which campaign, like October postcards */
+    public ContactCreate marketingCampaign(String marketingCampaign) {
+        put("marketing_campaign", marketingCampaign);
+        return this;
+    }
+
     public ContactCreate notes(String notes) {
         put("notes", notes);
         return this;
@@ -72,6 +86,36 @@ public final class ContactCreate extends Body {
     /** Buyer, Seller, Lead and so on */
     public ContactCreate type(String type) {
         put("type", type);
+        return this;
+    }
+
+    /** Where they are with the agent. One of: prospect, new, contacted, appointment, agreement, closed, nurture, dead. */
+    public ContactCreate stage(String stage) {
+        put("stage", stage);
+        return this;
+    }
+
+    /** Replaces every tag */
+    public ContactCreate tags(List<String> tags) {
+        put("tags", tags);
+        return this;
+    }
+
+    /** true: nobody calls, texts or emails them. Only the agent can undo it. */
+    public ContactCreate doNotContact(Boolean doNotContact) {
+        put("do_not_contact", doNotContact);
+        return this;
+    }
+
+    /** true: no more texts. Only the agent or the person can undo it. */
+    public ContactCreate textOptOut(Boolean textOptOut) {
+        put("text_opt_out", textOptOut);
+        return this;
+    }
+
+    /** true: no more marketing email. Only the agent or the person can undo it. */
+    public ContactCreate emailOptOut(Boolean emailOptOut) {
+        put("email_opt_out", emailOptOut);
         return this;
     }
 

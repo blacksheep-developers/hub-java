@@ -55,4 +55,9 @@ public final class ContactsApi {
     public void delete(long contactId) {
         http.send("DELETE", "/contacts/" + contactId, null, null, null, null);
     }
+
+    /** Merge a duplicate into a contact. Needs `contacts:write`. */
+    public Contact merge(long contactId, ContactMerge body) {
+        return http.send("POST", "/contacts/" + contactId + "/merge", null, body, null, Contact.class);
+    }
 }

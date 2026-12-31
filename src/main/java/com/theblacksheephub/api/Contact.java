@@ -8,6 +8,8 @@ import java.util.List;
  * A record the API returns.
  *
  * @param doNotContact Do not call, text or email this person
+ * @param textOptOut Do not text this person
+ * @param emailOptOut Send this person no marketing email
  * @param withheld Fields the Hub has a value for but cannot share, such as a skip traced phone
  */
 public record Contact(
@@ -25,11 +27,15 @@ public record Contact(
         String zip,
         String country,
         String source,
+        String marketingChannel,
+        String marketingCampaign,
         String type,
         String notes,
         List<String> tags,
         String stage,
         boolean doNotContact,
+        boolean textOptOut,
+        boolean emailOptOut,
         List<String> withheld,
         OffsetDateTime createdAt,
         OffsetDateTime updatedAt) {}
